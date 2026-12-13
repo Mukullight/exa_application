@@ -1,0 +1,30 @@
+@page { size: Letter; margin: 14mm 0 13mm; }
+@page :first { margin-top: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 9.3pt/1.45 Geist, Helvetica, Arial, sans-serif; color: #0f0f0f; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+header { background: linear-gradient(90deg, rgba(255,255,255,.06) .25mm, transparent .25mm) 0 0 / 3mm 3mm, #1018EB; color: #fff; padding: 10mm 16mm 7mm; }
+.top { display: flex; justify-content: space-between; align-items: baseline; }
+h1 { font: 400 31pt/1 Newsreader, Georgia, serif; letter-spacing: -.03em; }
+.for { font-size: 9.6pt; }
+.contact { display: flex; justify-content: space-between; margin-top: 6mm; padding-top: 2.6mm; border-top: .25mm solid rgba(255,255,255,.35); font-size: 8.6pt; }
+main { padding: 6mm 16mm 0; }
+h2 { font: 400 15pt/1.1 Newsreader, Georgia, serif; letter-spacing: -.02em; color: #1018EB; padding-bottom: 1.4mm; border-bottom: .25mm solid #d9d9d9; margin: 5.4mm 0 2.6mm; break-after: avoid; }
+.summary { font-size: 10pt; line-height: 1.5; }
+.job { margin-bottom: 3.6mm; }
+.job .h { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; break-after: avoid; }
+h3 { font-size: 10pt; font-weight: 600; }
+h3 span { font-weight: 400; }
+.when { font: 400 8pt/1.4 'Geist Mono', monospace; color: #555; white-space: nowrap; }
+li { position: relative; padding-left: 4mm; margin-top: 1mm; break-inside: avoid; }
+li::before { content: ""; position: absolute; left: 0; top: 1.65mm; width: 1.3mm; height: 1.3mm; background: #1018EB; }
+b { font-weight: 600; }
+.job p { margin-top: .8mm; }
+.kv { display: grid; grid-template-columns: 38mm 1fr; gap: 1.1mm 4mm; }
+.kv dt { font-weight: 600; }
+.letter main { padding: 10mm 25mm 0; }
+.letter main p { font-size: 10.3pt; line-height: 1.52; margin-bottom: 3.3mm; text-wrap: pretty; }
+.letter .letter-sign { margin-top: 5mm; }
+.letter-sign strong { font: 400 17pt/1.4 Newsreader, Georgia, serif; letter-spacing: -.02em; }
