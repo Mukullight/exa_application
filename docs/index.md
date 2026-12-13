@@ -2,7 +2,7 @@
   <canvas aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow">For Exa · Solutions Architect, San Francisco</p>
-    <h1>Mukul Namagiri builds it, then shows you why it works</h1>
+    <h1>Mukul Namagiri</h1>
     <p class="lead">I’m an AI engineer. I’ve built retrieval systems, live dashboards and model benchmarks, and I like explaining them as much as building them.</p>
     <div class="actions">
       <a class="btn btn-primary" href="assets/Mukul_Namagiri_Resume_Exa.pdf" download>Download resume <span class="arr">↓</span></a>
