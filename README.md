@@ -17,6 +17,6 @@ python3 application/build.py    # rebuild both PDFs (needs google-chrome)
 mkdocs gh-deploy                # publish to the gh-pages branch
 ```
 
-The cover letter text lives in two places: `application/letter_body.html` (PDF) and `docs/about_me/me.md` (site).
+The CV keeps the layout of the original, restyled in `application/print.css`. The cover letter is one page. Its text lives in two places: `application/letter_body.html` (PDF) and `docs/about_me/me.md` (site).
 
 This is a personal application and is not affiliated with Exa.

@@ -253,7 +253,10 @@ mark { background: var(--green); color: var(--ink); padding: 0 .12em; }
 
 /* ---------- logo wall ---------- */
 .logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--rule); border-width: 1px 0 0 1px; margin-top: 40px; }
-.logos > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 128px; padding: 18px 10px; border: 1px solid var(--rule); border-width: 0 1px 1px 0; text-align: center; font-size: 14px; font-weight: 500; }
+.logos > a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 128px; padding: 18px 10px; border: 1px solid var(--rule); border-width: 0 1px 1px 0; text-align: center; font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
+.logos > a:hover { background: var(--paper-soft); color: var(--blue); }
+.logos .arr { color: var(--muted); }
+.logos > a:hover .arr { color: inherit; }
 .logos img { height: 34px; width: auto; max-width: 84px; object-fit: contain; }
 @media (max-width: 860px) { .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .center { text-align: center; }
@@ -269,22 +272,6 @@ mark { background: var(--green); color: var(--ink); padding: 0 .12em; }
 .fit-list p { margin: 10px 0 0; font-size: 16px; color: rgba(15,15,15,.76); }
 @media (max-width: 900px) { .fit { grid-template-columns: 1fr; } .fit-head { position: static; } }
 
-/* ---------- figures ---------- */
-.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
-.figures strong { display: block; font: 400 clamp(44px, 5.4vw, 76px)/1 var(--font-display); letter-spacing: -.03em; }
-.figures span { display: block; margin-top: 10px; font-size: 16px; color: var(--muted-dark); }
-@media (max-width: 640px) { .figures { grid-template-columns: 1fr; } }
-
-/* ---------- demos ---------- */
-.demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.demo { display: flex; flex-direction: column; text-decoration: none; }
-.demo-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-soft); border: 1px solid var(--rule); margin-bottom: 18px; }
-.demo-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s var(--ease-out); }
-.demo:hover img { transform: scale(1.03); }
-.demo p { margin: 8px 0 14px; font-size: 16px; color: var(--muted); }
-.demo .go { margin-top: auto; font-size: 15px; font-weight: 500; }
-.demo:hover .go { color: var(--blue); }
-@media (max-width: 860px) { .demos { grid-template-columns: 1fr; } }
 
 
 
@@ -707,3 +694,42 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(1
 .pillar .n { font-family: var(--font-mono); font-size: 13px; }
 .role, .project, .index-list, .section[id] { scroll-margin-top: 64px; }
 .featured-grid .post-feature .post-thumb { background: #000; }
+
+/* ---------- home: training and architecture drawings ----------
+   The finished drawing is the default. site.js adds .wait, then .play once
+   when it scrolls into view, so it is complete without JS or motion. */
+.build-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+.build { --step: .6s; margin: 0; }
+.build-art { background: var(--grid-light), var(--paper-soft); padding: clamp(10px, 2vw, 28px); margin-bottom: 22px; }
+.build-art svg { display: block; width: 100%; height: auto; }
+.build p { margin: 10px 0 0; font-size: 16px; color: rgba(15,15,15,.76); max-width: 58ch; text-wrap: pretty; }
+.build text { font: 400 14px var(--font-mono); fill: var(--ink); }
+.build text.inv { fill: #fff; }
+.build text.mid { text-anchor: middle; }
+.build text.lbl { fill: var(--blue); }
+.build .paper { fill: #fff; stroke: var(--rule-strong); }
+.build .blue { fill: var(--blue); }
+.build .tint { fill: var(--accent-soft); }
+.build .ink { fill: var(--ink); }
+.build .box { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.build .hl, .build .lit { fill: var(--green); }
+.build .lit { opacity: 0; }
+.build .hl { transform-box: fill-box; transform-origin: left; }
+.build .tick { fill: none; stroke: var(--blue); stroke-width: 2; stroke-dasharray: 1; }
+.build .dash { fill: none; stroke: var(--blue); stroke-width: 1.25; stroke-dasharray: 4 5; }
+.build .seg { fill: var(--accent-tint); }
+.build .seg.on { fill: var(--blue); }
+
+.build.wait .tick { stroke-dashoffset: 1; }
+.build.wait .hl { transform: scaleX(0); }
+.build.wait .seg.on { opacity: 0; }
+.build.play .hl { animation: build-wipe .5s var(--ease-out) calc(.3s + var(--k) * var(--step)) both; }
+.build.play .tick { animation: build-draw .3s ease-out calc(.5s + var(--k) * var(--step)) both; }
+.build.play .seg.on { animation: build-in .3s ease-out calc(.75s + var(--k) * var(--step) + var(--n) * .12s) both; }
+.build.play .lit { animation: build-lit .62s ease-in-out calc(.5s + var(--k) * var(--step)) both; }
+@keyframes build-wipe { from { transform: scaleX(0); } }
+@keyframes build-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes build-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes build-lit { 0%, 100% { opacity: 0; } 18%, 82% { opacity: 1; } }
+@media (max-width: 860px) { .build-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .build-art { padding: 0; } }

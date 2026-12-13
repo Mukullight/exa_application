@@ -1,4 +1,4 @@
-"""Builds the resume and cover letter PDFs (US Letter) with headless Chrome.
+"""Builds the resume (two pages) and cover letter (one page) PDFs, A4, with headless Chrome.
 
     python3 application/build.py
 
@@ -11,18 +11,31 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'docs/assets'
 SITE = 'https://mukullight.github.io/exa_application/'
+LETTER_DATE = '13 December 2026'
 
-PAGE = '''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title>
+PAGE = '''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title}</title><base href="{base}/">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Newsreader:opsz,wght@6..72,400&display=block" rel="stylesheet">
-<style>{css}</style></head><body class="{cls}">
-<header><div class="top"><h1>Mukul Namagiri</h1><p class="for">{kicker}</p></div>
-<p class="contact"><a href="mailto:mukul.namagiri.pm@gmail.com">mukul.namagiri.pm@gmail.com</a><span>+91 95501 21741</span><a href="https://github.com/Mukullight">github.com/Mukullight</a><a href="https://www.linkedin.com/in/mukul-namagiri-434427190/">LinkedIn</a><a href="{site}">Portfolio</a></p></header>
-<main>{body}</main></body></html>'''
+<style>{css}</style></head><body class="{cls}">{body}</body></html>'''
+
+STRIP = '<div class="strip"><span class="brand">MN</span><span class="x">✕</span><span class="lbl">Cover Letter</span><span class="lbl right">Solutions Architect, San Francisco</span></div>'
 
 
-def build(name, title, kicker, cls):
-    html = PAGE.format(title=title, kicker=kicker, cls=cls, site=SITE,
-                       css=(HERE / 'print.css').read_text(), body=(HERE / f'{cls}_body.html').read_text())
+def letter():
+    return f'''<section class="page">
+<div class="band">{STRIP}<header class="hero">
+<h1>Mukul Namagiri<em>.</em></h1>
+<div class="contact">
+<a href="mailto:mukul.namagiri.pm@gmail.com"><span class="label">Email:</span><b>mukul.namagiri.pm@gmail.com</b></a>
+<div><span class="label">Mobile:</span><b>+91-9550121741</b></div>
+<a href="https://github.com/mukullight"><span class="label">Github:</span><b>github.com/mukullight</b></a>
+<a href="{SITE}"><span class="label">Portfolio:</span><b>mukullight.github.io/exa_application</b></a>
+</div></header></div>
+<main><p class="date">{LETTER_DATE}</p>{(HERE / 'letter_body.html').read_text()}</main>
+</section>'''
+
+
+def build(name, title, cls, body):
+    html = PAGE.format(title=title, cls=cls, base=HERE.as_uri(), css=(HERE / 'print.css').read_text(), body=body)
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / 'doc.html'
         src.write_text(html)
@@ -32,5 +45,5 @@ def build(name, title, kicker, cls):
     print('wrote', OUT / name)
 
 
-build('Mukul_Namagiri_Resume_Exa.pdf', 'Mukul Namagiri, Resume', 'For Exa: Solutions Architect, San Francisco', 'resume')
-build('Mukul_Namagiri_Cover_Letter_Exa.pdf', 'Mukul Namagiri, Cover letter for Exa', 'Cover letter for Exa', 'letter')
+build('Mukul_Namagiri_Resume_Exa.pdf', 'Mukul Namagiri, CV', 'resume', (HERE / 'resume_body.html').read_text())
+build('Mukul_Namagiri_Cover_Letter_Exa.pdf', 'Mukul Namagiri, Cover letter for Exa', 'letter', letter())

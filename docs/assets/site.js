@@ -161,3 +161,15 @@
   const loop = now => { draw(now / 1000); if (visible) requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 })();
+
+// home: the training and architecture drawings play once when they come into view
+(() => {
+  const figs = document.querySelectorAll('.build');
+  if (!figs.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.replace('wait', 'play');
+    io.unobserve(en.target);
+  }), { threshold: .4 });
+  figs.forEach(f => { f.classList.add('wait'); io.observe(f); });
+})();
