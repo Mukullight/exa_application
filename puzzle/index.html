@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The librarian's scroll as a graph</title>
+<meta name="claude:search" content="An interactive knowledge graph of a word scroll: 113 words are nodes and 542 co-occurrence links are edges, sized and ranked by PageRank. Hover or drag any node to see its importance score, repeat count and position in the text. Below the graph, the full scroll text is marked up by rank." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* Layout idea: a single reading column; the graph is one full-bleed panel inside it, everything else is quiet text and small-multiple rows. */
+:root{
+  color-scheme: light;
+  --bg:#f6f7f9;
+  --surface:#ffffff;
+  --surface-2:#eef1f5;
+  --text:#14181f;
+  --text-2:#5a6472;
+  --text-3:#8b94a1;
+  --rule:#e0e5ec;
+  --rule-strong:#c8d0da;
+  --key:#257de0;        /* categorical slot 1 - the surviving words */
+  --key-soft:#cce3fd;
+  --chant:#f47230;      /* categorical slot 2 - the x4 decoy chants */
+  --chant-soft:#fde0d0;
+  --rest:#9aa4b2;       /* neutral, not a series */
+  --font-display:'Spectral', Georgia, 'Times New Roman', serif;
+  --font-body:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#101317;
+    --surface:#191d22;
+    --surface-2:#222831;
+    --text:#e9edf2;
+    --text-2:#9aa4b1;
+    --text-3:#737e8c;
+    --rule:#272d35;
+    --rule-strong:#39414c;
+    --key:#338ced;
+    --key-soft:#17365c;
+    --chant:#e76624;
+    --chant-soft:#4a2a16;
+    --rest:#6a7483;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#101317;
+  --surface:#191d22;
+  --surface-2:#222831;
+  --text:#e9edf2;
+  --text-2:#9aa4b1;
+  --text-3:#737e8c;
+  --rule:#272d35;
+  --rule-strong:#39414c;
+  --key:#338ced;
+  --key-soft:#17365c;
+  --chant:#e76624;
+  --chant-soft:#4a2a16;
+  --rest:#6a7483;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 72px;display:flex;flex-direction:column;gap:40px;}
+@media (max-width:560px){.wrap{padding:28px 16px 56px;gap:32px;}}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2;}
+h1{font-size:clamp(28px,5vw,44px);letter-spacing:-0.015em;}
+h2{font-size:clamp(20px,3vw,25px);}
+h3{font-size:16px;font-family:var(--font-body);font-weight:600;letter-spacing:0.02em;}
+p{margin:0;}
+a{color:var(--key);}
+
+.eyebrow{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--text-3);
+}
+.lede{color:var(--text-2);max-width:65ch;font-size:17px;}
+header.page{display:flex;flex-direction:column;gap:12px;}
+
+/* ---- message hero ---- */
+.message{
+  background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:26px 28px;display:flex;flex-direction:column;gap:16px;
+}
+@media (max-width:560px){.message{padding:20px 18px;}}
+.message .rows{display:flex;flex-direction:column;gap:9px;}
+.mrow{display:flex;align-items:baseline;gap:14px;}
+.mrow .n{
+  font-family:var(--font-mono);font-size:11px;color:var(--text-3);
+  width:3.5em;flex:none;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.mrow .t{
+  font-family:var(--font-display);font-size:clamp(18px,3.1vw,26px);
+  line-height:1.25;color:var(--text);
+}
+.mrow .t b{font-weight:600;color:var(--key);}
+.foot{font-size:13.5px;color:var(--text-2);border-top:1px solid var(--rule);padding-top:14px;}
+
+/* ---- graph panel ---- */
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;overflow:hidden;}
+.panel-head{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;
+  padding:14px 18px;border-bottom:1px solid var(--rule);
+}
+.panel-head .title{font-weight:600;font-size:14px;margin-right:auto;}
+.controls{display:flex;flex-wrap:wrap;gap:8px;}
+button.ctl{
+  font:inherit;font-size:12.5px;padding:5px 11px;border-radius:3px;cursor:pointer;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--text-2);
+}
+button.ctl:hover{background:var(--surface-2);color:var(--text);}
+button.ctl[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--surface);}
+button.ctl:focus-visible,a:focus-visible{outline:2px solid var(--key);outline-offset:2px;}
+.stage{position:relative;background:var(--surface);}
+canvas{display:block;width:100%;height:520px;touch-action:none;}
+@media (max-width:640px){canvas{height:420px;}}
+.tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .09s;
+  background:var(--text);color:var(--bg);border-radius:3px;padding:7px 10px;
+  font-size:12px;line-height:1.45;max-width:230px;z-index:3;
+}
+.tip b{font-size:13px;}
+.tip .k{color:var(--rest);}
+.tip dl{margin:4px 0 0;display:grid;grid-template-columns:auto auto;gap:1px 10px;}
+.tip dt{color:var(--rest);}
+.tip dd{margin:0;font-variant-numeric:tabular-nums;}
+.legend{
+  display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 18px;
+  border-top:1px solid var(--rule);font-size:12.5px;color:var(--text-2);
+}
+.legend span{display:flex;align-items:center;gap:7px;}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;}
+.readout{
+  padding:12px 18px;border-top:1px solid var(--rule);font-size:13px;color:var(--text-2);
+  min-height:44px;
+}
+.readout b{color:var(--text);}
+
+/* ---- ranked bars ---- */
+.bars{display:flex;flex-direction:column;gap:3px;}
+.bar{display:grid;grid-template-columns:7.4em 1fr 3.2em;align-items:center;gap:10px;font-size:13.5px;}
+.bar .w{font-family:var(--font-mono);font-size:12.5px;color:var(--text-2);text-align:right;
+  overflow:hidden;text-overflow:ellipsis;}
+.bar .track{display:block;height:14px;background:var(--surface-2);border-radius:2px;overflow:hidden;}
+.bar .fill{display:block;height:100%;border-radius:0 4px 4px 0;}
+.bar .v{font-variant-numeric:tabular-nums;font-size:12px;color:var(--text-2);text-align:right;}
+.bar.is-key .w{color:var(--text);font-weight:500;}
+.cliff{
+  display:grid;grid-template-columns:7.4em 1fr 3.2em;gap:10px;align-items:center;
+  margin:7px 0;font-size:11.5px;color:var(--text-3);font-family:var(--font-mono);
+  letter-spacing:0.04em;
+}
+.cliff .line{border-top:1px dashed var(--rule-strong);}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+@media (max-width:760px){.grid2{grid-template-columns:1fr;gap:28px;}}
+section{display:flex;flex-direction:column;gap:14px;}
+
+/* ---- scroll text ---- */
+.scroll{
+  font-family:var(--font-display);font-size:15.5px;line-height:1.75;
+  background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:20px 22px;
+  counter-reset:ln;
+}
+@media (max-width:560px){.scroll{padding:16px 14px;font-size:14.5px;}}
+.scroll p{display:flex;gap:12px;}
+.scroll p::before{
+  counter-increment:ln;content:counter(ln);font-family:var(--font-mono);font-size:10.5px;
+  color:var(--text-3);width:1.6em;flex:none;text-align:right;padding-top:4px;
+  font-variant-numeric:tabular-nums;
+}
+.scroll .k{color:var(--key);font-weight:600;}
+.scroll .c{color:var(--chant);}
+.scroll .s{color:var(--text-3);}
+.scroll .line-body{color:var(--text-2);}
+
+figure{margin:0;display:flex;flex-direction:column;gap:10px;}
+figcaption{font-size:13px;color:var(--text-2);max-width:62ch;}
+svg.fig{width:100%;max-width:100%;height:auto;color:var(--text-2);}
+
+.note{font-size:14px;color:var(--text-2);max-width:68ch;}
+.note code,code{font-family:var(--font-mono);font-size:0.88em;background:var(--surface-2);
+  padding:1px 5px;border-radius:3px;}
+ol.steps{margin:0;padding-left:1.25em;color:var(--text-2);font-size:14.5px;display:flex;
+  flex-direction:column;gap:6px;max-width:68ch;}
+ol.steps b{color:var(--text);font-weight:600;}
+.tablewrap{overflow-x:auto;}
+table{border-collapse:collapse;font-size:13.5px;width:100%;min-width:430px;}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);}
+th{font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-3);font-weight:600;}
+td.num{font-variant-numeric:tabular-nums;text-align:right;padding-right:16px;}
+td.word{font-family:var(--font-mono);font-size:12.5px;}
+footer{font-size:13px;color:var(--text-3);border-top:1px solid var(--rule);padding-top:18px;}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section>
+
+  <div class="panel">
+    <div class="panel-head">
+      <span class="title">Co-occurrence graph, 18-word window</span>
+      <div class="controls">
+        <button class="ctl" id="btn-labels" aria-pressed="false">All labels</button>
+        <button class="ctl" id="btn-focus" aria-pressed="false">Survivors only</button>
+        <button class="ctl" id="btn-reset">Re-settle</button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="cv" aria-label="Force-directed graph of the scroll's 113 content words. The eighteen highest-ranked words form a connected cluster of nine linked pairs at the centre; the eighteen four-times-repeated chant words sit in small isolated clumps around the edge."></canvas>
+      <div class="tip" id="tip" role="status" aria-live="polite"></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--key)"></i>Top 18 &mdash; the message</span>
+      <span><i class="dot" style="background:var(--chant)"></i>&times;4 chant word (decoy)</span>
+      <span><i class="dot" style="background:var(--rest)"></i>Other content word</span>
+      <span><i class="dot" style="background:var(--rule-strong);border-radius:1px;height:3px;width:16px"></i>Shared an 18-word span</span>
+    </div>
+    <div class="readout" id="readout">Each line of the scroll is exactly one window, so the words of a line are all joined to each other. A chant repeated four times inside one line gains no neighbour it did not already have.</div>
+  </div>
+</section>
+
+<section>
+  <h2>The scroll, marked up</h2>
+  <p class="note">Survivors in blue, the four-times chants in orange, cast-out connectors greyed.</p>
+  <div class="scroll" id="scroll"></div>
+</section>
+
+
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ---------------- data ---------------- */
+var RAW = DATA.n.map(function(a,i){
+  return {i:i, id:a[0], r:a[1], c:a[2], f:a[3], line:a[4], deg:a[5], top:!!a[6]};
+});
+var EDGES = DATA.e;
+var MAXR = 0;
+RAW.forEach(function(n){ if(n.r>MAXR) MAXR=n.r; });
+var CHANT = {};
+RAW.forEach(function(n){ if(n.c>=4 && !n.top) CHANT[n.id]=true; });
+RAW.forEach(function(n){ n.chant = !!CHANT[n.id]; });
+
+var POSITIONS = {
+  flames:[10,172,247], destroy:[11,173,249], papyrus:[31,175,261], knowledge:[33,177,265],
+  endures:[48,188,267], forever:[53,193,268], perfect:[61,196,280], search:[62,197,281],
+  remains:[82,207,282], unfinished:[90,208,283], lighthouse:[99,210,299], guides:[100,211,300],
+  seekers:[118,225,303], home:[123,228,304], exa:[139,232,314], welcomes:[142,233,321],
+  curious:[153,243,322], minds:[154,244,323]
+};
+var LINESOF = {
+  flames:"1, 10, 14", destroy:"1, 10, 14", papyrus:"2, 10, 15", knowledge:"2, 10, 15",
+  endures:"3, 11, 15", forever:"3, 11, 15", perfect:"4, 11, 16", search:"4, 11, 16",
+  remains:"5, 12, 16", unfinished:"5, 12, 16", lighthouse:"6, 12, 17", guides:"6, 12, 17",
+  seekers:"7, 13, 17", home:"7, 13, 17", exa:"8, 13, 18", welcomes:"8, 13, 18",
+  curious:"9, 14, 18", minds:"9, 14, 18"
+};
+var STOP = ("a an the and or but if while of to in on at by for with from as is are was were be been "+
+"being that this these those it its his her their them they he she we you your i do does did not no "+
+"nor so than then there here when where which who whom whose what why how all any both each few more "+
+"most other some such only own same too very can could will would shall should may might must have has "+
+"had having out up down over under again further once about into through during before after above below "+
+"between yet never ever still whoever wherever regardless every").split(" ");
+var STOPSET = {};
+STOP.forEach(function(w){ STOPSET[w]=true; });
+
+
+/* ---------------- marked-up scroll ---------------- */
+(function(){
+  var topset = {};
+  RAW.forEach(function(n){ if(n.top) topset[n.id]=true; });
+  var html = DATA.lines.map(function(line){
+    var out = line.replace(/[A-Za-z']+/g, function(w){
+      var k = w.toLowerCase();
+      if(topset[k]) return '<span class="k">'+w+'</span>';
+      if(CHANT[k]) return '<span class="c">'+w+'</span>';
+      if(STOPSET[k]) return '<span class="s">'+w+'</span>';
+      return w;
+    });
+    return '<p><span class="line-body">'+out+'</span></p>';
+  }).join('');
+  document.getElementById('scroll').innerHTML = html;
+})();
+
+/* ---------------- force graph ---------------- */
+var cv = document.getElementById('cv'),
+    ctx = cv.getContext('2d'),
+    tip = document.getElementById('tip'),
+    readout = document.getElementById('readout'),
+    W = 0, H = 0, DPR = 1;
+
+var nodes = RAW.map(function(n){
+  var o = Object.create(n);
+  o.rad = 3.4 + Math.pow(n.r/MAXR, 1.15) * 8.6;
+  return o;
+});
+var links = EDGES.map(function(e){ return {a:nodes[e[0]], b:nodes[e[1]]}; });
+links.forEach(function(l){ l.both = l.a.top && l.b.top; });
+
+/* the nine pairs share an identical line list; label one of each above its node
+   and one below so their names never collide however the layout settles */
+(function(){
+  var byPair = {};
+  nodes.forEach(function(n){
+    if(!n.top) return;
+    var k = LINESOF[n.id];
+    (byPair[k] = byPair[k] || []).push(n);
+  });
+  Object.keys(byPair).forEach(function(k){
+    byPair[k].sort(function(a,b){ return a.f-b.f; });
+    byPair[k].forEach(function(n,i){ n.above = (i===0); });
+  });
+})();
+
+var showAll = false, focusMode = false, hovered = null, pinned = null, dragging = null;
+var neighbours = nodes.map(function(){ return {}; });
+links.forEach(function(l){ neighbours[l.a.i][l.b.i]=true; neighbours[l.b.i][l.a.i]=true; });
+
+function seed(){
+  nodes.forEach(function(n,i){
+    var ang = (n.line/18)*Math.PI*2 + (i%7)*0.11;
+    var rad = n.top ? 70 : 190 + (i%5)*14;
+    n.x = Math.cos(ang)*rad;
+    n.y = Math.sin(ang)*rad;
+    n.vx = 0; n.vy = 0;
+  });
+}
+
+function step(alpha){
+  var i,j,a,b,dx,dy,d2,d,f;
+  for(i=0;i<nodes.length;i++){
+    a = nodes[i];
+    for(j=i+1;j<nodes.length;j++){
+      b = nodes[j];
+      dx = b.x-a.x; dy = b.y-a.y;
+      d2 = dx*dx+dy*dy;
+      if(d2 < 0.01){ dx = (Math.random()-0.5); dy = (Math.random()-0.5); d2 = 0.01; }
+      if(d2 > 160000) continue;
+      f = 1400/d2;
+      if(f>4) f=4;
+      d = Math.sqrt(d2);
+      dx/=d; dy/=d;
+      a.vx -= dx*f*alpha; a.vy -= dy*f*alpha;
+      b.vx += dx*f*alpha; b.vy += dy*f*alpha;
+    }
+  }
+  for(i=0;i<links.length;i++){
+    a = links[i].a; b = links[i].b;
+    dx = b.x-a.x; dy = b.y-a.y;
+    d = Math.sqrt(dx*dx+dy*dy) || 0.01;
+    f = (d - 58) * 0.0085 * alpha;
+    dx = dx/d*f; dy = dy/d*f;
+    a.vx += dx; a.vy += dy;
+    b.vx -= dx; b.vy -= dy;
+  }
+  for(i=0;i<nodes.length;i++){
+    a = nodes[i];
+    a.vx -= a.x * 0.0022 * alpha;
+    a.vy -= a.y * 0.0022 * alpha;
+    if(a === dragging){ a.vx = 0; a.vy = 0; continue; }
+    a.vx *= 0.82; a.vy *= 0.82;
+    a.x += a.vx; a.y += a.vy;
+  }
+  /* separation pass: paired survivors share a neighbourhood and would otherwise
+     sit on top of each other, colliding their labels */
+  for(i=0;i<nodes.length;i++){
+    a = nodes[i];
+    for(j=i+1;j<nodes.length;j++){
+      b = nodes[j];
+      var sep = (a.top && b.top) ? 30 : (a.rad + b.rad + 7);
+      dx = b.x-a.x; dy = b.y-a.y;
+      d2 = dx*dx+dy*dy;
+      if(d2 >= sep*sep) continue;
+      d = Math.sqrt(d2) || 0.01;
+      if(d2 < 0.01){ dx = 1; dy = 0; d = 1; }
+      var push = (sep-d)/2;
+      dx = dx/d*push; dy = dy/d*push;
+      if(a !== dragging){ a.x -= dx; a.y -= dy; }
+      if(b !== dragging){ b.x += dx; b.y += dy; }
+    }
+  }
+}
+
+function settle(n){
+  var alpha = 1;
+  for(var k=0;k<n;k++){
+    step(alpha);
+    alpha *= 0.994;
+    if(alpha < 0.06) alpha = 0.06;
+  }
+}
+
+var view = {s:1, tx:0, ty:0};
+function fit(){
+  var minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+  nodes.forEach(function(n){
+    if(n.x<minx)minx=n.x; if(n.x>maxx)maxx=n.x;
+    if(n.y<miny)miny=n.y; if(n.y>maxy)maxy=n.y;
+  });
+  var pad = 46;
+  var sx = (W-pad*2)/Math.max(1,(maxx-minx)), sy = (H-pad*2)/Math.max(1,(maxy-miny));
+  view.s = Math.min(sx, sy, 1.9);
+  view.tx = W/2 - ((minx+maxx)/2)*view.s;
+  view.ty = H/2 - ((miny+maxy)/2)*view.s;
+}
+function sx(n){ return n.x*view.s + view.tx; }
+function sy(n){ return n.y*view.s + view.ty; }
+
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+var C = {};
+function readColors(){
+  C.key = css('--key') || '#257de0';
+  C.chant = css('--chant') || '#f47230';
+  C.rest = css('--rest') || '#9aa4b2';
+  C.rule = css('--rule-strong') || '#c8d0da';
+  C.text = css('--text') || '#14181f';
+  C.text2 = css('--text-2') || '#5a6472';
+  C.surface = css('--surface') || '#ffffff';
+}
+
+function colorOf(n){ return n.top ? C.key : (n.chant ? C.chant : C.rest); }
+
+function draw(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+  var active = pinned || hovered;
+
+  /* edges */
+  for(var i=0;i<links.length;i++){
+    var l = links[i], a = l.a, b = l.b;
+    var lit = active && (a===active || b===active);
+    var dim = focusMode && !(a.top && b.top);
+    if(dim && !lit) continue;
+    ctx.beginPath();
+    ctx.moveTo(sx(a), sy(a));
+    ctx.lineTo(sx(b), sy(b));
+    if(lit){ ctx.strokeStyle = C.text; ctx.globalAlpha = 0.5; ctx.lineWidth = 1.4; }
+    else if(l.both){ ctx.strokeStyle = C.key; ctx.globalAlpha = 0.22; ctx.lineWidth = 1.2; }
+    else { ctx.strokeStyle = C.rule; ctx.globalAlpha = active ? 0.12 : 0.42; ctx.lineWidth = 1; }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  /* nodes */
+  for(var k=0;k<nodes.length;k++){
+    var n = nodes[k];
+    if(focusMode && !n.top && !(active && (n===active || neighbours[active.i][n.i]))) continue;
+    var near = active && (n===active || neighbours[active.i][n.i]);
+    ctx.globalAlpha = active ? (near ? 1 : 0.22) : 1;
+    ctx.beginPath();
+    ctx.arc(sx(n), sy(n), n.rad*Math.min(1.4,view.s), 0, 6.2832);
+    ctx.fillStyle = colorOf(n);
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = C.surface;
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  /* labels */
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  for(var m=0;m<nodes.length;m++){
+    var t = nodes[m];
+    if(focusMode && !t.top) continue;
+    var show = t.top || showAll || (active && (t===active || neighbours[active.i][t.i]));
+    if(!show) continue;
+    var isA = active && t===active;
+    ctx.font = (isA?'600 ':(t.top?'500 ':'400 ')) + (t.top?12:11) + 'px "IBM Plex Sans", system-ui, sans-serif';
+    var off = t.rad*Math.min(1.4,view.s);
+    var y = t.above ? (sy(t) - off - 8) : (sy(t) + off + 9);
+    ctx.globalAlpha = active ? ((isA||neighbours[active.i][t.i]) ? 1 : 0.2) : 1;
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = C.surface;
+    ctx.strokeText(t.id, sx(t), y);
+    ctx.fillStyle = t.top ? C.text : C.text2;
+    ctx.fillText(t.id, sx(t), y);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function resize(){
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  var rect = cv.getBoundingClientRect();
+  W = rect.width; H = rect.height;
+  cv.width = Math.round(W*DPR);
+  cv.height = Math.round(H*DPR);
+  fit();
+  draw();
+}
+
+function pick(px,py){
+  var best=null, bd=1e9;
+  for(var i=0;i<nodes.length;i++){
+    var n = nodes[i];
+    if(focusMode && !n.top) continue;
+    var dx = px-sx(n), dy = py-sy(n);
+    var d = dx*dx+dy*dy;
+    var rr = Math.max(11, n.rad*Math.min(1.4,view.s)+5);
+    if(d < rr*rr && d < bd){ bd = d; best = n; }
+  }
+  return best;
+}
+
+function describe(n){
+  var bits = [];
+  bits.push('<b>'+n.id+'</b>');
+  bits.push('<dl>');
+  bits.push('<dt>score</dt><dd>'+n.r.toFixed(2)+'</dd>');
+  bits.push('<dt>appears</dt><dd>'+n.c+'&times;</dd>');
+  bits.push('<dt>neighbours</dt><dd>'+n.deg+'</dd>');
+  if(POSITIONS[n.id]) bits.push('<dt>at words</dt><dd>'+POSITIONS[n.id].join(', ')+'</dd>');
+  else bits.push('<dt>at word</dt><dd>'+n.f+'</dd>');
+  bits.push('<dt>line'+(LINESOF[n.id]?'s':'')+'</dt><dd>'+(LINESOF[n.id]||n.line)+'</dd>');
+  bits.push('</dl>');
+  return bits.join('');
+}
+
+function note(n){
+  if(!n) return 'Each line of the scroll is exactly one window, so the words of a line are all joined to each other. A chant repeated four times inside one line gains no neighbour it did not already have.';
+  if(n.top) return '<b>'+n.id+'</b> appears in three different lines, so it borrows rank from '+n.deg+' neighbours — among them the other survivors. Score '+n.r.toFixed(2)+'.';
+  if(n.chant) return '<b>'+n.id+'</b> is shouted four times, but all four sit in line '+n.line+'. Four copies, one window, '+n.deg+' neighbours, and none of them important. Score '+n.r.toFixed(2)+'.';
+  return '<b>'+n.id+'</b> appears once, in line '+n.line+', with '+n.deg+' neighbours. Score '+n.r.toFixed(2)+'.';
+}
+
+function showTip(n, px, py){
+  if(!n){ tip.style.opacity = 0; return; }
+  tip.innerHTML = describe(n);
+  tip.style.opacity = 1;
+  var tw = tip.offsetWidth, th = tip.offsetHeight;
+  var x = px + 14, y = py - th - 10;
+  if(x + tw > W - 6) x = px - tw - 14;
+  if(y < 6) y = py + 16;
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+}
+
+function evPos(e){
+  var r = cv.getBoundingClientRect();
+  return {x: e.clientX - r.left, y: e.clientY - r.top};
+}
+
+cv.addEventListener('pointermove', function(e){
+  var p = evPos(e);
+  if(dragging){
+    dragging.x = (p.x - view.tx)/view.s;
+    dragging.y = (p.y - view.ty)/view.s;
+    draw();
+    showTip(dragging, p.x, p.y);
+    return;
+  }
+  var n = pick(p.x, p.y);
+  if(n !== hovered){
+    hovered = n;
+    cv.style.cursor = n ? 'grab' : 'default';
+    readout.innerHTML = note(pinned || n);
+    draw();
+  }
+  showTip(n, p.x, p.y);
+});
+cv.addEventListener('pointerleave', function(){
+  hovered = null; showTip(null); readout.innerHTML = note(pinned); draw();
+});
+cv.addEventListener('pointerdown', function(e){
+  var p = evPos(e);
+  var n = pick(p.x, p.y);
+  if(n){
+    dragging = n;
+    pinned = n;
+    hovered = n;
+    cv.setPointerCapture(e.pointerId);
+    cv.style.cursor = 'grabbing';
+    readout.innerHTML = note(n);
+    showTip(n, p.x, p.y);
+  } else {
+    pinned = null;
+    readout.innerHTML = note(null);
+  }
+  draw();
+});
+window.addEventListener('pointerup', function(){
+  if(dragging){
+    var d = dragging; dragging = null;
+    cv.style.cursor = 'grab';
+    reheat(70);
+  }
+});
+
+var raf = null;
+function reheat(n){
+  var left = n, a = 0.35;
+  if(raf) cancelAnimationFrame(raf);
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    settle(n); draw(); return;
+  }
+  (function loop(){
+    step(a); a *= 0.965; left--;
+    draw();
+    if(left>0) raf = requestAnimationFrame(loop); else raf = null;
+  })();
+}
+
+document.getElementById('btn-labels').addEventListener('click', function(){
+  showAll = !showAll;
+  this.setAttribute('aria-pressed', showAll ? 'true':'false');
+  draw();
+});
+document.getElementById('btn-focus').addEventListener('click', function(){
+  focusMode = !focusMode;
+  this.setAttribute('aria-pressed', focusMode ? 'true':'false');
+  pinned = null; hovered = null; showTip(null);
+  readout.innerHTML = focusMode
+    ? 'The eighteen on their own: nine pairs, every pair joined to the others through the lines they share. This subgraph is almost complete — which is exactly why these words rank together.'
+    : note(null);
+  draw();
+});
+document.getElementById('btn-reset').addEventListener('click', function(){
+  seed(); settle(420); fit(); reheat(60);
+});
+
+readColors();
+seed();
+settle(620);
+resize();
+
+var rt;
+window.addEventListener('resize', function(){
+  clearTimeout(rt);
+  rt = setTimeout(function(){ readColors(); resize(); }, 120);
+});
+if(window.matchMedia){
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if(mq.addEventListener) mq.addEventListener('change', function(){ readColors(); draw(); });
+}
+})();
+</script>
+</body>
+</html>
