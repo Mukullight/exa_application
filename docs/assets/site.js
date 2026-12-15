@@ -498,66 +498,73 @@ function ragGlobe(engine) {
   start();
 }
 
-// home: the RAG engine diagram plays once when it comes into view; hover traces a stage
+// home: the RAG engine diagram. A packet rides the arrows once when the diagram
+// comes into view (a document into the index, then a query out to an answer);
+// hovering a stage or a note traces it.
 (() => {
   const fig = document.querySelector('.rag');
   if (!fig) return;
   const svg = fig.querySelector('svg');
   const notes = [...document.querySelectorAll('.rag-notes li')];
   const stages = [...svg.querySelectorAll('.st')];
-  const byStep = n => stages.find(g => +g.dataset.step === n);
-  const doc = svg.querySelector('.pkt.doc'), ask = svg.querySelector('.pkt.ask');
+  const route = JSON.parse(svg.dataset.route);
+  const pkt = svg.querySelector('.pkt');
+  const stage = k => svg.querySelector(`.st[data-node="${k}"]`);
   const timers = [];
   const later = (ms, f) => timers.push(setTimeout(f, ms));
-  const show = n => svg.querySelectorAll(`[data-at="${n}"]`).forEach(el => el.classList.add('in'));
-  const place = (pkt, x, y) => { pkt.style.transform = `translate(${x}px, ${y}px)`; };
+  const place = s => { pkt.style.transform = `translate(${s.x}px, ${s.y}px)`; };
+  const jump = s => {
+    pkt.style.transition = 'none'; place(s); pkt.dataset.form = s.form;
+    pkt.getBoundingClientRect();
+    pkt.style.transition = '';
+  };
+  const unlight = () => svg.querySelectorAll('.flow.on').forEach(e => e.classList.remove('on'));
 
   const reset = () => {
     timers.splice(0).forEach(clearTimeout);
     fig.classList.add('run');
-    svg.querySelectorAll('.in, .past, .now, .live').forEach(el => el.classList.remove('in', 'past', 'now', 'live'));
-    [doc, ask].forEach(p => { p.style.transition = 'none'; });
-    place(doc, 0, 64); place(ask, 0, 342);
-    svg.getBoundingClientRect();
-    [doc, ask].forEach(p => { p.style.transition = ''; });
-  };
-  const visit = (pkt, n, t) => {
-    const g = byStep(n);
-    later(t, () => { place(pkt, +g.dataset.cx + 50, +g.dataset.cy - 20); g.classList.add('now'); });
-    later(t + 520, () => { show(n); });
-    later(t + 900, () => { g.classList.remove('now'); g.classList.add('past'); });
+    svg.querySelectorAll('.in, .past, .now, .live, .on').forEach(el => el.classList.remove('in', 'past', 'now', 'live', 'on'));
+    jump(route[0]);
   };
   const play = () => {
     reset();
-    const step = 760;
-    later(60, () => doc.classList.add('live'));
-    for (let n = 1; n <= 6; n++) visit(doc, n, 120 + (n - 1) * step);
-    const into = 120 + 6 * step;
-    later(into, () => { place(doc, 905, 218); });
-    later(into + 450, () => { doc.classList.remove('live'); });
-    const q0 = into + 500;
-    later(q0, () => ask.classList.add('live'));
-    for (let n = 7; n <= 12; n++) visit(ask, n, q0 + 60 + (n - 7) * step);
-    later(q0 + 60 + 6 * step, () => { ask.classList.remove('live'); fig.classList.remove('run'); });
+    let t = 80;
+    route.forEach((s, i) => {
+      const g = s.node && stage(s.node);
+      const start = t;
+      if (i === 0) later(start, () => pkt.classList.add('live'));
+      else if (s.jump) {
+        later(start, () => { unlight(); pkt.classList.remove('live'); });
+        later(start + 280, () => { jump(s); pkt.classList.add('live'); });
+      } else {
+        later(start, () => {
+          unlight();
+          pkt.dataset.form = s.form;
+          if (s.e) svg.querySelector(`.flow[data-e="${s.e}"]`).classList.add('on');
+          place(s);
+        });
+      }
+      const arrive = start + (i === 0 || s.jump ? 280 : 500);
+      if (g) later(arrive, () => { g.classList.remove('past'); g.classList.add('now'); });
+      if (s.show) later(arrive + 120, () => svg.querySelectorAll(`[data-at="${s.show}"]`).forEach(el => el.classList.add('in')));
+      t += s.ms || 760;
+      if (g) later(t - 40, () => { g.classList.remove('now'); g.classList.add('past'); });
+    });
+    later(t, () => { unlight(); pkt.classList.remove('live'); });
+    later(t + 300, () => fig.classList.remove('run'));
   };
 
-  // hover: a stage lights its group of notes, a note lights its stages
-  const groupOf = n => notes.find(li => { const [a, b] = li.dataset.steps.split('-').map(Number); return n >= a && n <= b; });
-  const trace = li => {
-    const on = !!li;
-    const [a, b] = on ? li.dataset.steps.split('-').map(Number) : [0, -1];
+  // hover: a stage lights its note, a note lights its stages
+  const trace = k => {
+    const on = k != null;
     fig.classList.toggle('trace', on);
-    stages.forEach(g => g.classList.toggle('lit', +g.dataset.step >= a && +g.dataset.step <= b));
     notes[0].parentElement.classList.toggle('trace', on);
-    notes.forEach(x => x.classList.toggle('lit', x === li));
+    stages.forEach(g => g.classList.toggle('lit', g.dataset.note === k));
+    notes.forEach(li => li.classList.toggle('lit', li.dataset.note === k));
   };
-  stages.forEach(g => {
-    g.addEventListener('mouseenter', () => trace(groupOf(+g.dataset.step)));
-    g.addEventListener('mouseleave', () => trace(null));
-  });
-  notes.forEach(li => {
-    li.addEventListener('mouseenter', () => trace(li));
-    li.addEventListener('mouseleave', () => trace(null));
+  [...stages, ...notes].forEach(el => {
+    el.addEventListener('mouseenter', () => trace(el.dataset.note));
+    el.addEventListener('mouseleave', () => trace(null));
   });
 
   const replay = fig.querySelector('.rag-replay');
