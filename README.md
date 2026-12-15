@@ -13,9 +13,11 @@ Built with MkDocs and a custom theme (`theme/main.html`, `docs/assets/site.css`,
 
 ```
 mkdocs serve                    # preview locally
-python3 application/build.py    # rebuild both PDFs (needs google-chrome)
+python3 application/build.py    # rebuild both PDFs (needs google-chrome and pdfinfo; --cv-only for just the CV)
 mkdocs gh-deploy                # publish to the gh-pages branch
 ```
+
+The CV (`application/cv.html`) keeps the layout of the Apollo Research CV in the Exa palette: one complete HTML page, with `application/contours-dark.svg` as its background. It must stay within two A4 pages; the build stops if it runs over.
 
 The cover letter text lives in two places: `application/letter_body.html` (PDF) and `docs/about_me/me.md` (site).
 
