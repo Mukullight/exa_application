@@ -1,15 +1,15 @@
 <section class="page-hero">
   <div class="wrap">
     <div class="crumbs"><a href="../">Home</a><span>/</span><span>Blog</span></div>
-    <p class="eyebrow reveal"><span class="tri"></span>Blog · 34 pieces</p>
+    <p class="eyebrow reveal"><span class="tri"></span>Blog · 41 pieces</p>
     <h1 class="reveal" style="--d:.06s">Things I’m most proud of</h1>
     <p class="lead reveal" style="--d:.12s">Research, live dashboards, notes and essays I’ve made, most of them for Factity, a non‑profit AI safety platform.</p>
     <div class="post-filters reveal" style="--d:.18s" role="group" aria-label="Filter posts">
-      <button type="button" class="filter is-on" data-filter="all">All <span>34</span></button>
+      <button type="button" class="filter is-on" data-filter="all">All <span>41</span></button>
       <button type="button" class="filter" data-filter="research">Research <span>5</span></button>
       <button type="button" class="filter" data-filter="dashboards">Dashboards <span>4</span></button>
       <button type="button" class="filter" data-filter="foundations">Foundations <span>6</span></button><button type="button" class="filter" data-filter="techniques">Techniques <span>2</span></button><button type="button" class="filter" data-filter="essays">Essays <span>13</span></button>
-      <button type="button" class="filter" data-filter="wip">In progress <span>4</span></button>
+      <button type="button" class="filter" data-filter="wip">In progress <span>11</span></button>
     </div>
     <span class="index-no" aria-hidden="true">09</span>
   </div>
@@ -369,16 +369,79 @@
       <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/safe-ai/aiasathreat.html" target="_blank" rel="noopener">
         <span class="post-thumb"><img src="../images/writing/rogue.jpg" alt="Preview of AI as a threat" loading="lazy"></span>
         <span class="post-body">
-          <span class="post-meta"><span class="post-no">32</span><span class="post-tag">Rogue AI</span></span>
+          <span class="post-meta"><span class="post-no">32</span><span class="post-tag">Chapter 1 · Rogue AI</span></span>
           <span class="post-title">AI as a threat</span>
           <span class="post-desc">The pure threat from AI as an entity in itself — rather than through human intervention.</span>
+          <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
+        </span>
+      </a>
+      <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/safe-ai/humanmisery.html" target="_blank" rel="noopener">
+        <span class="post-thumb"><img src="../images/writing/book-human-misery.jpg" alt="Preview of Human misery" loading="lazy"></span>
+        <span class="post-body">
+          <span class="post-meta"><span class="post-no">33</span><span class="post-tag">Chapter 2 · Society</span></span>
+          <span class="post-title">Human misery</span>
+          <span class="post-desc">How people, using AI or neglecting it, could make human life worse. What history teaches, which threats AI really changes, and how institutions and power give way.</span>
+          <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
+        </span>
+      </a>
+      <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/safe-ai/scalinglaws.html" target="_blank" rel="noopener">
+        <span class="post-thumb"><img src="../images/writing/book-scaling-laws.jpg" alt="Preview of Scaling laws and singularity" loading="lazy"></span>
+        <span class="post-body">
+          <span class="post-meta"><span class="post-no">34</span><span class="post-tag">Chapter 3 · Capabilities</span></span>
+          <span class="post-title">Scaling laws and singularity</span>
+          <span class="post-desc">What happens when you keep making models bigger, whether progress could feed on itself, whether a machine could feel, and what the world might look like afterwards.</span>
+          <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
+        </span>
+      </a>
+      <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/safe-ai/agenticai.html" target="_blank" rel="noopener">
+        <span class="post-thumb"><img src="../images/writing/book-agentic-ai.jpg" alt="Preview of Agentic AI systems" loading="lazy"></span>
+        <span class="post-body">
+          <span class="post-meta"><span class="post-no">35</span><span class="post-tag">Chapter 4 · Agents</span></span>
+          <span class="post-title">Agentic AI systems</span>
+          <span class="post-desc">Systems that plan, use tools and work beside other systems. How groups of agents cooperate, collude and fail, and how to test, watch and govern them.</span>
+          <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
+        </span>
+      </a>
+      <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/safe-ai/safeaiandevaluation.html" target="_blank" rel="noopener">
+        <span class="post-thumb"><img src="../images/writing/book-safe-ai-evaluation.jpg" alt="Preview of Safe AI and evaluation" loading="lazy"></span>
+        <span class="post-body">
+          <span class="post-meta"><span class="post-no">36</span><span class="post-tag">Chapter 5 · Alignment</span></span>
+          <span class="post-title">Safe AI and evaluation</span>
+          <span class="post-desc">The technical core of the book: teaching a model what we want, checking what it learned, looking inside it, and staying in control when the checks fail.</span>
+          <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
+        </span>
+      </a>
+      <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/safe-ai/aigovernance.html" target="_blank" rel="noopener">
+        <span class="post-thumb"><img src="../images/writing/book-ai-governance.jpg" alt="Preview of AI governance" loading="lazy"></span>
+        <span class="post-body">
+          <span class="post-meta"><span class="post-no">37</span><span class="post-tag">Chapter 6 · Policy</span></span>
+          <span class="post-title">AI governance</span>
+          <span class="post-desc">Who makes the rules, what the rules say, and whether they bite. Standards, laws, company boards, treaties and compute.</span>
+          <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
+        </span>
+      </a>
+      <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/safe-ai/aieconomics.html" target="_blank" rel="noopener">
+        <span class="post-thumb"><img src="../images/writing/book-ai-economics.jpg" alt="Preview of AI economics, law and ethics" loading="lazy"></span>
+        <span class="post-body">
+          <span class="post-meta"><span class="post-no">38</span><span class="post-tag">Chapter 7 · Economics and law</span></span>
+          <span class="post-title">AI economics, law and ethics</span>
+          <span class="post-desc">What we owe each other, who pays when a machine causes harm, what happens to work and wealth, and why Asimov’s three laws were written to fail.</span>
+          <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
+        </span>
+      </a>
+      <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/safe-ai/aidiplomacy.html" target="_blank" rel="noopener">
+        <span class="post-thumb"><img src="../images/writing/book-ai-diplomacy.jpg" alt="Preview of AI diplomacy and democracy" loading="lazy"></span>
+        <span class="post-body">
+          <span class="post-meta"><span class="post-no">39</span><span class="post-tag">Chapter 8 · Geopolitics</span></span>
+          <span class="post-title">AI diplomacy and democracy</span>
+          <span class="post-desc">How AI changes voting, persuasion, supply chains and science, and what it means to send minds, ours or built ones, away from Earth.</span>
           <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
         </span>
       </a>
       <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/safe-ai/interp" target="_blank" rel="noopener">
         <span class="post-thumb"><img src="../images/writing/interp.jpg" alt="Preview of Understanding the internals of AI models" loading="lazy"></span>
         <span class="post-body">
-          <span class="post-meta"><span class="post-no">33</span><span class="post-tag">Interpretability</span></span>
+          <span class="post-meta"><span class="post-no">40</span><span class="post-tag">Interpretability</span></span>
           <span class="post-title">Understanding the internals of AI models</span>
           <span class="post-desc">A growing guide to interpretability and what happens inside models.</span>
           <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
@@ -387,7 +450,7 @@
       <a class="post post-wip reveal" data-cat="wip" href="https://factity.github.io/nuclear/draft.html" target="_blank" rel="noopener">
         <span class="post-thumb"><img src="../images/writing/iaea.jpg" alt="Preview of Making the world a better place" loading="lazy"></span>
         <span class="post-body">
-          <span class="post-meta"><span class="post-no">34</span><span class="post-tag">AI governance</span></span>
+          <span class="post-meta"><span class="post-no">41</span><span class="post-tag">AI governance</span></span>
           <span class="post-title">Making the world a better place</span>
           <span class="post-desc">Notes on ideology, the Cold War and the founding of the IAEA, read as a case study for AI governance.</span>
           <span class="post-foot"><span>factity.github.io</span><span class="post-go">Read <span class="arr">↗</span></span></span>
