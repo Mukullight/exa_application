@@ -121,7 +121,7 @@
     </article>
 
     <article class="project" id="book-explorer">
-      <a class="project-media reveal" href="https://github.com/Mukullight/bookapp" target="_blank" rel="noopener"><img src="../../images/projects/bookapp.jpg" alt="Book Explorer app screens: popular books, search and book details" loading="lazy"><span class="badge">Mobile app</span></a>
+      <a class="project-media reveal" href="https://github.com/Mukullight/bookapp" target="_blank" rel="noopener"><img src="../../images/projects/bookapp.jpg" alt="Book Explorer app screens: popular books, search and book details. The book covers shown are placeholders." loading="lazy"><span class="badge">Mobile app</span></a>
       <div class="project-body reveal" style="--d:.08s">
         <span class="n">08 — Mobile app</span>
         <h2>Book Explorer</h2>
