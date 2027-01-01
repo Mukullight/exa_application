@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/site.css?v=20261228124047">
+  <link rel="stylesheet" href="../../assets/site.css?v=20270101162414">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body class="">
@@ -136,10 +136,86 @@
       <p class="side reveal">Projects for work and on my own.</p>
     </div>
 
+    <article class="project" id="llm-architecture-gallery">
+      <a class="project-media reveal" href="https://mukullight.github.io/llm-architecture-gallery/" target="_blank" rel="noopener"><img src="../../images/projects/llm-architecture-gallery.jpg" alt="The release calendar, with a headline, four summary figures and a month grid for November 2019" loading="lazy"><span class="badge live">Live</span></a>
+      <div class="project-body reveal" style="--d:.08s">
+        <span class="n">01 — Model architectures</span>
+        <h2>LLM Architecture Gallery</h2>
+        <p class="tagline">Every architecture in Sebastian Raschka’s gallery, in the order it was released.</p>
+        <ul class="bullets">
+          <li>152 architectures from 57 organizations, from GPT‑2 XL in 2019 to December 2026, laid out as a release calendar.</li>
+          <li>Each model has its own page with its diagram, key specs and the math of every layer.</li>
+          <li>A table shows when each idea, such as grouped‑query attention or mixture of experts, first appears, and how many models use it.</li>
+        </ul>
+        <ul class="chips"><li class="chip">Python</li><li class="chip">GitHub Pages</li></ul>
+        <div class="links">
+          <a class="text-link" href="https://mukullight.github.io/llm-architecture-gallery/" target="_blank" rel="noopener">Browse the calendar <span>↗</span></a>
+          <a class="text-link" href="https://github.com/Mukullight/llm-architecture-gallery" target="_blank" rel="noopener">Source on GitHub <span>↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="can-machines-think">
+      <a class="project-media reveal" href="https://mukullight.github.io/llm-architecture-gallery/imitation-game/" target="_blank" rel="noopener"><img src="../../images/projects/can-machines-think.jpg" alt="Title card reading Can machines think?, a short film about Alan Turing’s imitation game" loading="lazy"><span class="badge">Animation</span></a>
+      <div class="project-body reveal" style="--d:.08s">
+        <span class="n">02 — 3D animation</span>
+        <h2>Can machines think?</h2>
+        <p class="tagline">A short animated film about Alan Turing’s imitation game, just under four minutes, with sound.</p>
+        <ul class="bullets">
+          <li>Rendered live in the browser as a 3D scene, with its own camera moves, lighting and soundtrack.</li>
+          <li>Captions carry the argument, and the quotations come from Turing’s 1950 paper.</li>
+        </ul>
+        <ul class="chips"><li class="chip">Three.js</li><li class="chip">WebGL</li><li class="chip">JavaScript</li><li class="chip">Web Audio</li></ul>
+        <div class="links">
+          <a class="text-link" href="https://mukullight.github.io/llm-architecture-gallery/imitation-game/" target="_blank" rel="noopener">Watch the film <span>↗</span></a>
+          <a class="text-link" href="https://github.com/Mukullight/llm-architecture-gallery/tree/main/imitation-game" target="_blank" rel="noopener">Source on GitHub <span>↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="gram-nuclear">
+      <a class="project-media reveal" href="https://mukullight.github.io/random/gram_nuclear/blog/" target="_blank" rel="noopener"><img src="../../images/projects/gram-nuclear.jpg" alt="Title card reading Robots that forget nuclear physics, beside a cartoon robot" loading="lazy"><span class="badge">Unlearning</span></a>
+      <div class="project-body reveal" style="--d:.08s">
+        <span class="n">03 — Access control in pretraining</span>
+        <h2>Robots that forget nuclear physics</h2>
+        <p class="tagline">Teaching a model nuclear physics in a part you can unplug, then checking whether it really forgets.</p>
+        <ul class="bullets">
+          <li>Tested GRAM (gradient‑routed auxiliary modules) on a nuclear‑physics corpus, training 77M‑parameter models from scratch on 500M tokens each, on free Databricks compute.</li>
+          <li>Deleting the nuclear module cut nuclear knowledge from 47% of the baseline’s to 12%, close to the 4% of a model that never saw the data, with little cost to general ability.</li>
+          <li>A fine‑tuning attack brought more of it back than it did for the filtered model, and bolting modules onto an already trained model removed nothing.</li>
+        </ul>
+        <ul class="chips"><li class="chip">PyTorch</li><li class="chip">Databricks</li><li class="chip">Python</li><li class="chip">Scrollytelling</li></ul>
+        <p>Each model was trained once, at a tenth of the paper’s scale, so small differences need a second seed.</p>
+        <div class="links">
+          <a class="text-link" href="https://mukullight.github.io/random/gram_nuclear/blog/" target="_blank" rel="noopener">Read the write‑up <span>↗</span></a>
+          <a class="text-link" href="https://github.com/Mukullight/random/tree/main/gram_nuclear" target="_blank" rel="noopener">Source on GitHub <span>↗</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="less-wrong-analysis">
+      <a class="project-media reveal" href="https://mukullight.github.io/random/less_wrong_analysis/" target="_blank" rel="noopener"><img src="../../images/projects/less-wrong-analysis.jpg" alt="Plato and Aristotle, cut from a Renaissance painting, debating the orthogonality thesis under the title Less Wrong analysis" loading="lazy"><span class="badge">Animated essay</span></a>
+      <div class="project-body reveal" style="--d:.08s">
+        <span class="n">04 — AI alignment reading</span>
+        <h2>Less Wrong analysis</h2>
+        <p class="tagline">My notes on twelve Less Wrong posts about the orthogonality thesis, acted out by figures cut from Renaissance paintings.</p>
+        <ul class="bullets">
+          <li>One page for each post, each ending with its own numbered sources and the pictures on it.</li>
+          <li>The figures move as you scroll; “Hold still” stops all motion and it starts that way for readers who ask for reduced motion.</li>
+          <li>Built from plain text by a small Python script, and it works offline.</li>
+        </ul>
+        <ul class="chips"><li class="chip">Python</li><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li></ul>
+        <div class="links">
+          <a class="text-link" href="https://mukullight.github.io/random/less_wrong_analysis/" target="_blank" rel="noopener">Read it <span>↗</span></a>
+          <a class="text-link" href="https://github.com/Mukullight/random/tree/main/less_wrong_analysis" target="_blank" rel="noopener">Source on GitHub <span>↗</span></a>
+        </div>
+      </div>
+    </article>
+
     <article class="project" id="rag-engine">
       <div class="project-media reveal"><img src="../../images/projects/RAG.png" alt="RAG engine screenshot" loading="lazy"><span class="badge">Local LLM</span></div>
       <div class="project-body reveal" style="--d:.08s">
-        <span class="n">01 — Retrieval‑augmented generation</span>
+        <span class="n">05 — Retrieval‑augmented generation</span>
         <h2>RAG Engine</h2>
         <p class="tagline">Built at Factity: answers from your own documents on a locally run LLM, with OCR to pull text out of scans.</p>
         <ul class="bullets">
@@ -154,7 +230,7 @@
     <article class="project" id="flood-monitoring">
       <a class="project-media reveal" href="https://cmcl.onrender.com/" target="_blank" rel="noopener"><img src="../../images/flood.png" alt="Flood monitoring dashboard"><span class="badge live">Live</span></a>
       <div class="project-body reveal" style="--d:.08s">
-        <span class="n">02 — Real‑time geospatial analytics</span>
+        <span class="n">06 — Real‑time geospatial analytics</span>
         <h2>Flood Monitoring System</h2>
         <p class="tagline">Built at Factity for CMCL, in support of the Department for Environment, Food &amp; Rural Affairs.</p>
         <ul class="bullets">
@@ -172,7 +248,7 @@
     <article class="project" id="orange">
       <a class="project-media reveal" href="https://github.com/Mukullight/orange" target="_blank" rel="noopener"><img src="../../images/projects/orange.png" alt="Orange app screenshot" loading="lazy"><span class="badge">Social · LLM</span></a>
       <div class="project-body reveal" style="--d:.08s">
-        <span class="n">03 — An AI‑based social network</span>
+        <span class="n">07 — An AI‑based social network</span>
         <h2>Orange</h2>
         <p class="tagline">Converse, share interesting facts and fact‑check — powered by Mistral AI.</p>
         <ul class="bullets">
@@ -187,7 +263,7 @@
     <article class="project" id="tokviz">
       <div class="project-media reveal"><img src="../../images/projects/tokviz.png" alt="TokViz token visualiser" loading="lazy"><span class="badge">Interpretability</span></div>
       <div class="project-body reveal" style="--d:.08s">
-        <span class="n">04 — Token visualiser</span>
+        <span class="n">08 — Token visualiser</span>
         <h2>TokViz</h2>
         <p class="tagline">See how different language models tokenise the same text.</p>
         <ul class="bullets">
@@ -200,7 +276,7 @@
     <article class="project" id="nullval">
       <a class="project-media reveal" href="https://github.com/Mukullight/nullvalue" target="_blank" rel="noopener"><img src="../../images/projects/nullval.png" alt="NullVal library" loading="lazy"><span class="badge">Python library</span></a>
       <div class="project-body reveal" style="--d:.08s">
-        <span class="n">05 — Data cleaning library</span>
+        <span class="n">09 — Data cleaning library</span>
         <h2>NullVal</h2>
         <p class="tagline">Principled treatment of null values and outliers.</p>
         <ul class="bullets">
@@ -216,7 +292,7 @@
     <article class="project" id="recommender">
       <div class="project-media reveal"><img src="../../images/projects/recco.png" alt="Recommendation system" loading="lazy"><span class="badge">RecSys</span></div>
       <div class="project-body reveal" style="--d:.08s">
-        <span class="n">06 — Hybrid recommender</span>
+        <span class="n">10 — Hybrid recommender</span>
         <h2>Recommendation System</h2>
         <p class="tagline">Movie recommendations based on the content you pick.</p>
         <ul class="bullets">
@@ -229,7 +305,7 @@
     <article class="project" id="character-ai">
       <div class="project-media reveal"><img src="../../images/projects/dost.jpg" alt="Character AI" loading="lazy"><span class="badge">NLP · Style</span></div>
       <div class="project-body reveal" style="--d:.08s">
-        <span class="n">07 — Persona modelling</span>
+        <span class="n">11 — Persona modelling</span>
         <h2>Character AI</h2>
         <p class="tagline">Responses in the voice of Dostoevsky’s characters.</p>
         <ul class="bullets">
@@ -242,7 +318,7 @@
     <article class="project" id="book-explorer">
       <a class="project-media reveal" href="https://github.com/Mukullight/bookapp" target="_blank" rel="noopener"><img src="../../images/projects/bookapp.jpg" alt="Book Explorer app screens: popular books, search and book details. The book covers shown are placeholders." loading="lazy"><span class="badge">Mobile app</span></a>
       <div class="project-body reveal" style="--d:.08s">
-        <span class="n">08 — Mobile app</span>
+        <span class="n">12 — Mobile app</span>
         <h2>Book Explorer</h2>
         <p class="tagline">A mobile app for browsing bestsellers and searching any book, built with React Native and Expo.</p>
         <ul class="bullets">
@@ -440,7 +516,7 @@
     </div>
 
     <div class="wrap footer-base">
-      <span>© 2026 Mukul Namagiri · Prepared for Exa</span>
+      <span>© 2027 Mukul Namagiri · Prepared for Exa</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
@@ -450,6 +526,6 @@
     <img alt="">
   </div>
 
-  <script src="../../assets/site.js?v=20261228124047" defer></script>
+  <script src="../../assets/site.js?v=20270101162414" defer></script>
 </body>
 </html>
