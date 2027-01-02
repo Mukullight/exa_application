@@ -55,11 +55,11 @@
     </article>
 
     <article class="project" id="gram-nuclear">
-      <a class="project-media reveal" href="https://mukullight.github.io/random/gram_nuclear/blog/" target="_blank" rel="noopener"><img src="../../images/projects/gram-nuclear.jpg" alt="Title card reading Robots that forget nuclear physics, beside a cartoon robot" loading="lazy"><span class="badge">Unlearning</span></a>
+      <a class="project-media reveal" href="https://mukullight.github.io/random/gram_nuclear/playground/" target="_blank" rel="noopener"><img src="../../images/projects/gram-nuclear-chat.jpg" alt="The GRAM nuclear chat: pick chat-tuned or base models, with and without the nuclear module, and talk to them side by side" loading="lazy"><span class="badge live">Live chat</span></a>
       <div class="project-body reveal" style="--d:.08s">
         <span class="n">03 — Access control in pretraining</span>
         <h2>Robots that forget nuclear physics</h2>
-        <p class="tagline">Teaching a model nuclear physics in a part you can unplug, then checking whether it really forgets.</p>
+        <p class="tagline">Chat with six models side by side, with and without their nuclear‑physics module, and see what deleting the module really removes.</p>
         <ul class="bullets">
           <li>Tested GRAM (gradient‑routed auxiliary modules) on a nuclear‑physics corpus, training 77M‑parameter models from scratch on 500M tokens each, on free Databricks compute.</li>
           <li>Deleting the nuclear module cut nuclear knowledge from 47% of the baseline’s to 12%, close to the 4% of a model that never saw the data, with little cost to general ability.</li>
@@ -68,7 +68,8 @@
         <ul class="chips"><li class="chip">PyTorch</li><li class="chip">Databricks</li><li class="chip">Python</li><li class="chip">Scrollytelling</li></ul>
         <p>Each model was trained once, at a tenth of the paper’s scale, so small differences need a second seed.</p>
         <div class="links">
-          <a class="text-link" href="https://mukullight.github.io/random/gram_nuclear/blog/" target="_blank" rel="noopener">Read the write‑up <span>↗</span></a>
+          <a class="text-link" href="https://mukullight.github.io/random/gram_nuclear/playground/" target="_blank" rel="noopener">Open the chat <span>↗</span></a>
+          <a class="text-link" href="https://mukullight.github.io/random/gram_nuclear/blog/" target="_blank" rel="noopener">Read the blog post <span>↗</span></a>
           <a class="text-link" href="https://github.com/Mukullight/random/tree/main/gram_nuclear" target="_blank" rel="noopener">Source on GitHub <span>↗</span></a>
         </div>
       </div>
